@@ -5,15 +5,23 @@ morfeusz = morfeusz2.Morfeusz()
 def is_noun_nom_sg_or_pl(word: str) -> bool:
     analyses = morfeusz.analyse(word)
 
-    for _, _, interpretation in analyses:
-        tag = interpretation[2]  # np. subst:pl:nom:m3
+    for _, _, interp in analyses:
+        tag = interp[2]
+        parts = tag.split(':')
 
-        if tag.startswith("subst"):
-            if (":sg:" in tag or ":pl:" in tag) and ":nom:" in tag:
-                return True
+        if parts[0] != 'subst':
+            continue
+
+        if not ('sg' in parts or 'pl' in parts):
+            continue
+
+        # ROZBIJAMY nom.acc.voc
+        cases = parts[2].split('.')
+
+        if 'nom' in cases:
+            return True
 
     return False
-
 
 def filter_nouns(input_file: str, output_file: str):
     result = set()
@@ -51,5 +59,6 @@ def sort_words_and_save(input_file, output_file):
         print(f"Błąd: Nie znaleziono pliku '{input_file}'!")
     
 # ===== URUCHOMIENIE =====
-# filter_nouns("input.txt", "rzeczowniki.txt")
+filter_nouns("dictionary.txt", "rzeczowniki.txt")
 sort_words_and_save("rzeczowniki.txt", "sorted_rzeczowniki.txt")
+# print(is_noun_nom_sg_or_pl("miasto"))
