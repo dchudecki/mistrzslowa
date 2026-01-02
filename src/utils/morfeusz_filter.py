@@ -33,6 +33,23 @@ def filter_nouns(input_file: str, output_file: str):
 
     print(f"Zapisano {len(result)} rzeczowników (lp/lm, mianownik) do {output_file}")
 
-
+def sort_words_and_save(input_file, output_file):
+    """Pobiera słowa z pliku, sortuje i zapisuje do nowego pliku"""
+    try:
+        with open(input_file, "r", encoding="utf-8") as f:
+            words = [word.strip() for word in f if word.strip() if len(word) <= 11]
+        
+        sorted_words = sorted(words, key=len, reverse=True)
+        
+        with open(output_file, "w", encoding="utf-8") as f:
+            for word in sorted_words:
+                f.write(f"{word.upper()}\n")
+        
+        print(f"Zapisano {len(sorted_words)} słów do pliku '{output_file}'")
+    
+    except FileNotFoundError:
+        print(f"Błąd: Nie znaleziono pliku '{input_file}'!")
+    
 # ===== URUCHOMIENIE =====
-filter_nouns("input.txt", "rzeczowniki.txt")
+# filter_nouns("input.txt", "rzeczowniki.txt")
+sort_words_and_save("rzeczowniki.txt", "sorted_rzeczowniki.txt")

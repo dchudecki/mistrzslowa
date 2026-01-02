@@ -17,8 +17,8 @@ class DiceSet:
         ]
 
         self.special_dice = [
-            ['JOKER','JOKER_S','JOKER_V','OGONEK','REROLL','JOKER'],
-            ['JOKER','JOKER_S','JOKER_V','OGONEK','REROLL','JOKER'],
+            ['JOKER','JOKER_S','JOKER_V','OGONEK','JOKER'],
+            ['JOKER','JOKER_S','JOKER_V','OGONEK','JOKER'],
         ]
 
     def roll(self):

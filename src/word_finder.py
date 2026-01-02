@@ -1,17 +1,23 @@
-def find_longest_word(letters):
-    with open('data/dictionary.txt', 'r') as file:
-        valid_words = {word.strip() for word in file.readlines()}
+from typing import Counter
 
-    longest_word = ""
-    for word in valid_words:
-        if can_form_word(word, letters) and len(word) > len(longest_word):
-            longest_word = word
 
-    return longest_word
+def find_longest_word(letters: list[str], dictionary: list[str]):
+    for word in dictionary:  # już posortowany
+        if can_build(word, letters):
+            return word
 
-def can_form_word(word, letters):
-    letter_count = {letter: letters.count(letter) for letter in set(letters)}
-    for letter in word:
-        if letter not in letter_count or letter_count[letter] < word.count(letter):
-            return False
+def load_dictionary(path: str):
+    with open(path, encoding="utf-8") as f:
+        return [line.strip() for line in f if line.strip()]
+    
+def can_build(word: str, letters: list[str]) -> bool:
+    word_count = Counter(word)
+    letters_count = Counter(letters)
+
+    for char, needed in word_count.items():
+        if letters_count[char] < needed:
+            if letters_count["JOKER"] >= needed - letters_count[char]:
+                letters_count["JOKER"] -= needed - letters_count[char]
+            else:
+                return False
     return True
