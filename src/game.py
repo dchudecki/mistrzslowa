@@ -7,9 +7,9 @@ class Game:
         self.dice = DiceSet()   # ← Game MA zestaw kostek
 
     def start_game(self):
-        user_input = input("Enter 10 letters (or press Enter to roll dice): ").strip().lower()
+        user_input = input("Enter letters (or press Enter to roll dice): ").strip().upper()
 
-        if len(user_input) == 10:
+        if len(user_input):
             self.letters = list(user_input)
         else:
             print("Rolling dice...")

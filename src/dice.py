@@ -3,12 +3,12 @@ import random
 class DiceSet:
     def __init__(self):
         self.consonant_dice = [
-            ['L','N','R','S','T','Z'],
-            ['L','N','R','S','T','D'],
-            ['L','N','R','S','G','C'],
-            ['L','N','R','Z','P','B'],
-            ['S','T','Z','W','M','K'],
-            ['F','H','J','D','G','C'],
+            ['B','J','R','F','H','W'],
+            ['C','K','S','J','N','T'],
+            ['D','L','T','K','P','G'],
+            ['F','M','B','L','Z','JOKER'],
+            ['G','N','Z','M','S','R'],
+            ['H','P','N','C','D','JOKER'],
         ]
 
         self.vowel_dice = [
@@ -17,8 +17,8 @@ class DiceSet:
         ]
 
         self.special_dice = [
-            ['JOKER','JOKER_S','JOKER_V','OGONEK','JOKER'],
-            ['JOKER','JOKER_S','JOKER_V','OGONEK','JOKER'],
+            ['JOKER','JOKER_S','JOKER_V','OGONEK'],
+            ['JOKER','JOKER_S','JOKER_V','OGONEK'],
         ]
 
     def roll(self):
